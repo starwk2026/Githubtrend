@@ -19,7 +19,13 @@
       </div>
     </div>
 
-    <div class="token-box">
+    <div class="topbar-actions">
+      <a class="star-btn" href="https://github.com/starwk2026/Githubtrend" target="_blank" rel="noopener" title="在 GitHub 上给这个项目点 Star">
+        <span class="star-icon">★</span>
+        <span>Star 支持</span>
+      </a>
+
+      <div class="token-box">
       <label for="tokenInput">GitHub Token <span class="muted">（可选，用于提高 API 限额）</span></label>
       <div class="token-row">
         <input id="tokenInput" type="password" autocomplete="off" placeholder="ghp_... 或 github_pat_..." />
@@ -27,6 +33,7 @@
         <button id="clearTokenBtn" class="btn small ghost" type="button">清除</button>
       </div>
       <small class="muted">Token 只保存在你当前浏览器，不会上传到任何服务器。</small>
+      </div>
     </div>
   </header>
 
@@ -195,6 +202,16 @@
       <div id="storeReleaseBody"></div>
     </div>
   </div>
+
+  <footer class="site-footer">
+    <div>
+      <strong>GitHub 中文雷达</strong>
+      <span class="muted"> · 搜项目 / 看热榜 / 找技能 / 装软件</span>
+    </div>
+    <a class="footer-star" href="https://github.com/starwk2026/Githubtrend" target="_blank" rel="noopener">
+      ★ 在 GitHub 上点个 Star 支持项目
+    </a>
+  </footer>
 
   <div id="toastContainer" class="toast-container" aria-live="polite"></div>
 

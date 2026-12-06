@@ -417,3 +417,33 @@ code {
 .asset-name { flex: 1; word-break: break-all; }
 .asset-size { color: var(--muted); white-space: nowrap; }
 #storeProbeResult { font-size: 12px; }
+
+/* Star 支持入口 */
+.topbar-actions { display: flex; align-items: flex-start; gap: 16px; flex-wrap: wrap; }
+.star-btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 11px 16px; border-radius: 10px;
+  background: linear-gradient(135deg, #f5c518, #f59e0b);
+  color: #1f2328; font-weight: 700; font-size: 14px;
+  box-shadow: var(--shadow); white-space: nowrap;
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.star-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(245,158,11,.35); text-decoration: none; color: #1f2328; }
+.star-icon { font-size: 19px; line-height: 1; }
+
+.site-footer {
+  display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;
+  margin: 40px 28px 0; padding: 20px 0 28px;
+  border-top: 1px solid var(--border); font-size: 13px;
+}
+.footer-star {
+  padding: 8px 14px; border-radius: 8px;
+  border: 1px solid var(--accent); color: var(--accent); font-weight: 600;
+}
+.footer-star:hover { background: var(--accent); color: #fff; text-decoration: none; }
+
+@media (max-width: 560px) {
+  .star-btn { padding: 9px 13px; font-size: 13px; }
+  .topbar-actions { width: 100%; justify-content: space-between; }
+  .site-footer { margin: 32px 16px 0; }
+}

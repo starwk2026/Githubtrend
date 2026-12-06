@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="搜索 GitHub 项目与技能、查看热门分类榜单，并将项目信息一键中文化。" />
+  <title>GitHub 中文雷达 · 搜索 / 榜单 / 中文化</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">GH</div>
+      <div>
+        <h1>GitHub 中文雷达</h1>
+        <p>搜索项目与技能 · 热门分类实时榜单 · 一键中文化</p>
+      </div>
+    </div>
+
+    <div class="token-box">
+      <label for="tokenInput">GitHub Token <span class="muted">（可选，用于提高 API 限额）</span></label>
+      <div class="token-row">
+        <input id="tokenInput" type="password" autocomplete="off" placeholder="ghp_... 或 github_pat_..." />
+        <button id="saveTokenBtn" class="btn small" type="button">保存</button>
+        <button id="clearTokenBtn" class="btn small ghost" type="button">清除</button>
+      </div>
+      <small class="muted">Token 只保存在你当前浏览器，不会上传到任何服务器。</small>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="主导航">
+    <button class="tab active" data-tab="search" role="tab" aria-selected="true">🔍 搜索</button>
+    <button class="tab" data-tab="trending" role="tab" aria-selected="false">🔥 热门榜单</button>
+    <button class="tab" data-tab="about" role="tab" aria-selected="false">ℹ️ 使用说明</button>
+  </nav>
+
+  <main class="container">
+    <!-- 搜索 -->
+    <section id="searchPanel" class="panel active" role="tabpanel">
+      <div class="search-mode">
+        <label class="radio-label">
+          <input type="radio" name="searchMode" value="repos" checked />
+          <span>搜索项目</span>
+        </label>
+        <label class="radio-label">
+          <input type="radio" name="searchMode" value="skills" />
+          <span>搜索技能 / 开发者</span>
+        </label>
+      </div>
+
+      <form id="searchForm" class="search-form">
+        <input id="keywordInput" type="search" placeholder="关键词，例如：llm、react、kubernetes" />
+        <input id="languageInput" list="languageList" placeholder="语言（可选）" />
+        <datalist id="languageList">
+          <option value="Python"></option>
+          <option value="JavaScript"></option>
+          <option value="TypeScript"></option>
+          <option value="Go"></option>
+          <option value="Rust"></option>
+          <option value="Java"></option>
+          <option value="C++"></option>
+          <option value="Swift"></option>
+          <option value="Kotlin"></option>
+          <option value="PHP"></option>
+          <option value="Ruby"></option>
+        </datalist>
+        <input id="topicInput" placeholder="Topic（可选）" />
+        <input id="minStarsInput" type="number" min="0" placeholder="最少星标" />
+        <select id="sortSelect" aria-label="排序方式">
+          <option value="stars">按星标</option>
+          <option value="updated">按更新</option>
+          <option value="best-match">最佳匹配</option>
+        </select>
+        <button class="btn primary" type="submit">搜索</button>
+      </form>
+
+      <p id="searchHint" class="hint"></p>
+      <div id="searchResults" class="results">
+        <div class="empty-state">输入关键词开始搜索，例如「llm」或「kubernetes」。</div>
+      </div>
+    </section>
+
+    <!-- 热门榜单 -->
+    <section id="trendingPanel" class="panel" role="tabpanel">
+      <div class="trending-toolbar">
+        <div id="categoryChips" class="chips"></div>
+        <div class="trending-actions">
+          <span id="trendingStatus" class="status">正在加载榜单…</span>
+          <button id="refreshTrendingBtn" class="btn small" type="button">立即刷新</button>
+        </div>
+      </div>
+
+      <div class="subtabs" role="tablist" aria-label="榜单类型">
+        <button class="subtab active" data-trend-mode="top" role="tab" aria-selected="true">星标榜</button>
+        <button class="subtab" data-trend-mode="trending" role="tab" aria-selected="false">近期活跃</button>
+        <button class="subtab" data-trend-mode="heat" role="tab" aria-selected="false">综合热度</button>
+      </div>
+
+      <div id="trendingResults" class="results">
+        <div class="empty-state">正在加载热门分类数据…</div>
+      </div>
+    </section>
+
+    <!-- 说明 -->
+    <section id="aboutPanel" class="panel" role="tabpanel">
+      <div class="about-grid">
+        <article class="about-card">
+          <h2>它是怎么工作的？</h2>
+          <ul>
+            <li><strong>搜索：</strong>直接调用 GitHub Search API，支持关键词、语言、Topic、最少星标和排序。</li>
+            <li><strong>技能：</strong>GitHub 没有独立的“技能”实体，这里把技能理解为开发者资料 / Bio 以及仓库 Topic，分别搜索用户和相关项目。</li>
+            <li><strong>榜单：</strong>GitHub 官方没有 Trending API，工具用 Search API 按分类抓取，并由 GitHub Actions 定时生成 <code>data/trending.json</code>。</li>
+            <li><strong>中文化：</strong>描述、Bio、Topic 和 README 会按需翻译成中文；项目名和用户名保留原文，避免误译。</li>
+          </ul>
+        </article>
+
+        <article class="about-card">
+          <h2>放到你自己的 GitHub</h2>
+          <ol>
+            <li>把本仓库 Fork 或作为模板新建到你的账号。</li>
+            <li>进入 <code>Settings → Pages</code>，Source 选择 <code>main</code> 分支根目录。</li>
+            <li>进入 <code>Settings → Actions → General → Workflow permissions</code>，勾选 <strong>Read and write permissions</strong>。</li>
+            <li>在 Actions 页面手动运行一次 <strong>Update GitHub Trending ZH</strong>，之后会每 6 小时自动更新。</li>
+          </ol>
+          <p class="muted">可选：填入你自己的 GitHub Token，可以显著提高搜索请求限额；不填也能用，只是更容易触发限流。</p>
+        </article>
+
+        <article class="about-card wide">
+          <h2>关于翻译</h2>
+          <p>翻译使用公开翻译接口按需完成，并在浏览器本地缓存结果。由于公开接口可能有频率限制，超长 README 默认只翻译前 12000 个字符；你可以切换查看原文。若翻译服务不可用，页面会显示原文并给出提示。</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- 详情抽屉 -->
+  <div id="detailModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-card">
+      <button class="modal-close" data-close-modal type="button" aria-label="关闭">×</button>
+      <div id="detailHeader"></div>
+      <div class="detail-actions">
+        <button id="toggleReadmeBtn" class="btn small" type="button">显示中文 README</button>
+        <button id="copySummaryBtn" class="btn small ghost" type="button">复制中文摘要</button>
+        <a id="openGithubBtn" class="btn small ghost" href="#" target="_blank" rel="noopener">在 GitHub 打开 ↗</a>
+      </div>
+      <div id="readmeContainer" class="readme-container">
+        <div class="loading">正在加载 README…</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

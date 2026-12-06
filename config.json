@@ -1,0 +1,102 @@
+{
+  "version": 1,
+  "refreshMinutes": 10,
+  "trending": {
+    "perCategory": 10,
+    "recentDays": 30,
+    "minStars": 50
+  },
+  "categories": [
+    {
+      "id": "ai",
+      "name": "AI / 大模型",
+      "icon": "🤖",
+      "topics": ["ai", "llm", "machine-learning", "generative-ai"],
+      "languages": ["Python"]
+    },
+    {
+      "id": "web",
+      "name": "Web 前端",
+      "icon": "🌐",
+      "topics": ["frontend", "react", "vue", "javascript"],
+      "languages": ["JavaScript", "TypeScript"]
+    },
+    {
+      "id": "backend",
+      "name": "后端 / API",
+      "icon": "⚙️",
+      "topics": ["backend", "api", "microservices", "nodejs"],
+      "languages": ["Go", "Java", "Rust"]
+    },
+    {
+      "id": "mobile",
+      "name": "移动端",
+      "icon": "📱",
+      "topics": ["android", "ios", "flutter", "react-native"],
+      "languages": ["Kotlin", "Swift", "Dart"]
+    },
+    {
+      "id": "devops",
+      "name": "DevOps / 云原生",
+      "icon": "☁️",
+      "topics": ["devops", "kubernetes", "docker", "ci-cd"],
+      "languages": []
+    },
+    {
+      "id": "database",
+      "name": "数据库 / 存储",
+      "icon": "🗄️",
+      "topics": ["database", "postgresql", "redis", "sqlite"],
+      "languages": []
+    },
+    {
+      "id": "security",
+      "name": "安全 / 渗透",
+      "icon": "🛡️",
+      "topics": ["security", "pentest", "cybersecurity", "ctf"],
+      "languages": []
+    },
+    {
+      "id": "tools",
+      "name": "效率工具 / CLI",
+      "icon": "🧰",
+      "topics": ["cli", "terminal", "productivity", "tool"],
+      "languages": ["Rust", "Go"]
+    }
+  ],
+  "topicTranslations": {
+    "ai": "人工智能",
+    "llm": "大语言模型",
+    "machine-learning": "机器学习",
+    "deep-learning": "深度学习",
+    "generative-ai": "生成式 AI",
+    "frontend": "前端",
+    "backend": "后端",
+    "api": "接口",
+    "react": "React",
+    "vue": "Vue",
+    "javascript": "JavaScript",
+    "typescript": "TypeScript",
+    "nodejs": "Node.js",
+    "android": "安卓",
+    "ios": "iOS",
+    "flutter": "Flutter",
+    "react-native": "React Native",
+    "devops": "DevOps",
+    "kubernetes": "Kubernetes",
+    "docker": "Docker",
+    "ci-cd": "持续集成/持续部署",
+    "database": "数据库",
+    "postgresql": "PostgreSQL",
+    "redis": "Redis",
+    "sqlite": "SQLite",
+    "security": "安全",
+    "pentest": "渗透测试",
+    "cybersecurity": "网络安全",
+    "ctf": "CTF 竞赛",
+    "cli": "命令行工具",
+    "terminal": "终端",
+    "productivity": "效率工具",
+    "tool": "工具"
+  }
+}

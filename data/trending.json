@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06T07:10:20.159529+00:00",
+  "generated_at": "2026-12-06T12:46:45.190621+00:00",
   "source": "github-actions",
   "configVersion": 1,
   "categories": [
@@ -7,7 +7,7 @@
       "id": "ai",
       "name": "AI / 大模型",
       "icon": "🤖",
-      "generated_at": "2026-12-06T07:10:20.159529+00:00",
+      "generated_at": "2026-12-06T12:46:45.190621+00:00",
       "top": [
         {
           "id": 1185590488,
@@ -42,13 +42,13 @@
             "tutorial",
             "typescript"
           ],
-          "stargazers_count": 81764,
-          "forks_count": 14736,
-          "open_issues_count": 73,
-          "pushed_at": "2026-12-06T00:16:32Z",
+          "stargazers_count": 81784,
+          "forks_count": 14741,
+          "open_issues_count": 74,
+          "pushed_at": "2026-12-06T12:13:11Z",
           "created_at": "2026-03-18T18:38:02Z",
           "default_branch": "main",
-          "heat_score": 111474
+          "heat_score": 111506
         },
         {
           "id": 209120637,
@@ -89,7 +89,7 @@
           "pushed_at": "2026-12-05T19:07:58Z",
           "created_at": "2019-09-17T17:48:25Z",
           "default_branch": "master",
-          "heat_score": 13445
+          "heat_score": 13443
         },
         {
           "id": 1190778303,
@@ -118,11 +118,11 @@
           ],
           "stargazers_count": 5103,
           "forks_count": 858,
-          "open_issues_count": 64,
-          "pushed_at": "2026-12-04T07:33:26Z",
+          "open_issues_count": 60,
+          "pushed_at": "2026-12-06T09:50:38Z",
           "created_at": "2026-03-24T15:58:22Z",
           "default_branch": "main",
-          "heat_score": 7043
+          "heat_score": 7058
         },
         {
           "id": 671064065,
@@ -161,7 +161,7 @@
           "pushed_at": "2026-11-17T13:23:57Z",
           "created_at": "2023-07-26T13:08:54Z",
           "default_branch": "main",
-          "heat_score": 5291
+          "heat_score": 5289
         },
         {
           "id": 1250240320,
@@ -196,13 +196,13 @@
             "transformers",
             "tutorial"
           ],
-          "stargazers_count": 1387,
+          "stargazers_count": 1389,
           "forks_count": 203,
           "open_issues_count": 0,
           "pushed_at": "2026-12-04T11:19:26Z",
           "created_at": "2026-05-26T12:45:07Z",
           "default_branch": "main",
-          "heat_score": 2018
+          "heat_score": 2019
         },
         {
           "id": 1119405225,
@@ -243,7 +243,7 @@
           "pushed_at": "2026-12-03T12:51:36Z",
           "created_at": "2025-12-19T08:13:33Z",
           "default_branch": "main",
-          "heat_score": 708
+          "heat_score": 706
         },
         {
           "id": 797524842,
@@ -277,7 +277,7 @@
           "pushed_at": "2026-11-30T09:59:09Z",
           "created_at": "2024-05-08T02:26:33Z",
           "default_branch": "main",
-          "heat_score": 597
+          "heat_score": 595
         },
         {
           "id": 1129861971,
@@ -317,7 +317,7 @@
           "pushed_at": "2026-11-28T14:14:15Z",
           "created_at": "2026-01-07T17:31:01Z",
           "default_branch": "main",
-          "heat_score": 366
+          "heat_score": 364
         },
         {
           "id": 1316333356,
@@ -357,7 +357,7 @@
           "pushed_at": "2026-12-03T00:29:24Z",
           "created_at": "2026-07-29T16:15:30Z",
           "default_branch": "main",
-          "heat_score": 283
+          "heat_score": 281
         }
       ],
       "trending": [
@@ -394,13 +394,46 @@
             "tutorial",
             "typescript"
           ],
-          "stargazers_count": 81764,
-          "forks_count": 14736,
-          "open_issues_count": 73,
-          "pushed_at": "2026-12-06T00:16:32Z",
+          "stargazers_count": 81784,
+          "forks_count": 14741,
+          "open_issues_count": 74,
+          "pushed_at": "2026-12-06T12:13:11Z",
           "created_at": "2026-03-18T18:38:02Z",
           "default_branch": "main",
-          "heat_score": 111474
+          "heat_score": 111506
+        },
+        {
+          "id": 1190778303,
+          "name": "awesome-opensource-ai",
+          "full_name": "tonyzedginidze/awesome-opensource-ai",
+          "owner": {
+            "login": "tonyzedginidze",
+            "avatar_url": "https://avatars.githubusercontent.com/u/119799979?v=4"
+          },
+          "html_url": "https://github.com/tonyzedginidze/awesome-opensource-ai",
+          "description": "Curated list of the best truly open-source AI projects, models, tools, and infrastructure. Daily updated.",
+          "language": "Python",
+          "topics": [
+            "agents",
+            "ai",
+            "artificial-intelligence",
+            "awesome",
+            "awesome-list",
+            "generative-ai",
+            "llm",
+            "machine-learning",
+            "mlops",
+            "open-source",
+            "open-source-ai",
+            "rag"
+          ],
+          "stargazers_count": 5103,
+          "forks_count": 858,
+          "open_issues_count": 60,
+          "pushed_at": "2026-12-06T09:50:38Z",
+          "created_at": "2026-03-24T15:58:22Z",
+          "default_branch": "main",
+          "heat_score": 7058
         },
         {
           "id": 1250240320,
@@ -435,46 +468,13 @@
             "transformers",
             "tutorial"
           ],
-          "stargazers_count": 1387,
+          "stargazers_count": 1389,
           "forks_count": 203,
           "open_issues_count": 0,
           "pushed_at": "2026-12-04T11:19:26Z",
           "created_at": "2026-05-26T12:45:07Z",
           "default_branch": "main",
-          "heat_score": 2018
-        },
-        {
-          "id": 1190778303,
-          "name": "awesome-opensource-ai",
-          "full_name": "tonyzedginidze/awesome-opensource-ai",
-          "owner": {
-            "login": "tonyzedginidze",
-            "avatar_url": "https://avatars.githubusercontent.com/u/119799979?v=4"
-          },
-          "html_url": "https://github.com/tonyzedginidze/awesome-opensource-ai",
-          "description": "Curated list of the best truly open-source AI projects, models, tools, and infrastructure. Daily updated.",
-          "language": "Python",
-          "topics": [
-            "agents",
-            "ai",
-            "artificial-intelligence",
-            "awesome",
-            "awesome-list",
-            "generative-ai",
-            "llm",
-            "machine-learning",
-            "mlops",
-            "open-source",
-            "open-source-ai",
-            "rag"
-          ],
-          "stargazers_count": 5103,
-          "forks_count": 858,
-          "open_issues_count": 64,
-          "pushed_at": "2026-12-04T07:33:26Z",
-          "created_at": "2026-03-24T15:58:22Z",
-          "default_branch": "main",
-          "heat_score": 7043
+          "heat_score": 2019
         },
         {
           "id": 1119405225,
@@ -515,7 +515,7 @@
           "pushed_at": "2026-12-03T12:51:36Z",
           "created_at": "2025-12-19T08:13:33Z",
           "default_branch": "main",
-          "heat_score": 708
+          "heat_score": 706
         },
         {
           "id": 797524842,
@@ -549,7 +549,7 @@
           "pushed_at": "2026-11-30T09:59:09Z",
           "created_at": "2024-05-08T02:26:33Z",
           "default_branch": "main",
-          "heat_score": 597
+          "heat_score": 595
         },
         {
           "id": 1129861971,
@@ -589,7 +589,7 @@
           "pushed_at": "2026-11-28T14:14:15Z",
           "created_at": "2026-01-07T17:31:01Z",
           "default_branch": "main",
-          "heat_score": 366
+          "heat_score": 364
         },
         {
           "id": 209120637,
@@ -630,7 +630,7 @@
           "pushed_at": "2026-12-05T19:07:58Z",
           "created_at": "2019-09-17T17:48:25Z",
           "default_branch": "master",
-          "heat_score": 13445
+          "heat_score": 13443
         },
         {
           "id": 671064065,
@@ -669,7 +669,7 @@
           "pushed_at": "2026-11-17T13:23:57Z",
           "created_at": "2023-07-26T13:08:54Z",
           "default_branch": "main",
-          "heat_score": 5291
+          "heat_score": 5289
         },
         {
           "id": 1316333356,
@@ -709,7 +709,7 @@
           "pushed_at": "2026-12-03T00:29:24Z",
           "created_at": "2026-07-29T16:15:30Z",
           "default_branch": "main",
-          "heat_score": 283
+          "heat_score": 281
         }
       ]
     },
@@ -717,7 +717,7 @@
       "id": "web",
       "name": "Web 前端",
       "icon": "🌐",
-      "generated_at": "2026-12-06T07:10:20.159529+00:00",
+      "generated_at": "2026-12-06T12:46:45.190621+00:00",
       "top": [
         {
           "id": 12256376,
@@ -750,13 +750,13 @@
             "web",
             "webcomponents"
           ],
-          "stargazers_count": 52785,
-          "forks_count": 13292,
-          "open_issues_count": 435,
+          "stargazers_count": 52784,
+          "forks_count": 13293,
+          "open_issues_count": 436,
           "pushed_at": "2026-12-05T03:56:51Z",
           "created_at": "2013-08-20T23:06:02Z",
           "default_branch": "main",
-          "heat_score": 79600
+          "heat_score": 79599
         },
         {
           "id": 103130316,
@@ -794,7 +794,7 @@
           "pushed_at": "2026-11-17T12:20:00Z",
           "created_at": "2017-09-11T11:58:44Z",
           "default_branch": "master",
-          "heat_score": 5844
+          "heat_score": 5842
         },
         {
           "id": 194525766,
@@ -827,7 +827,7 @@
           "pushed_at": "2026-11-09T00:29:32Z",
           "created_at": "2019-06-30T14:32:33Z",
           "default_branch": "master",
-          "heat_score": 592
+          "heat_score": 590
         },
         {
           "id": 180808277,
@@ -858,10 +858,10 @@
           "stargazers_count": 53,
           "forks_count": 10,
           "open_issues_count": 0,
-          "pushed_at": "2026-12-06T06:47:23Z",
+          "pushed_at": "2026-12-06T10:59:48Z",
           "created_at": "2019-04-11T14:21:06Z",
           "default_branch": "master",
-          "heat_score": 313
+          "heat_score": 312
         }
       ],
       "trending": [
@@ -894,10 +894,10 @@
           "stargazers_count": 53,
           "forks_count": 10,
           "open_issues_count": 0,
-          "pushed_at": "2026-12-06T06:47:23Z",
+          "pushed_at": "2026-12-06T10:59:48Z",
           "created_at": "2019-04-11T14:21:06Z",
           "default_branch": "master",
-          "heat_score": 313
+          "heat_score": 312
         },
         {
           "id": 12256376,
@@ -930,13 +930,13 @@
             "web",
             "webcomponents"
           ],
-          "stargazers_count": 52785,
-          "forks_count": 13292,
-          "open_issues_count": 435,
+          "stargazers_count": 52784,
+          "forks_count": 13293,
+          "open_issues_count": 436,
           "pushed_at": "2026-12-05T03:56:51Z",
           "created_at": "2013-08-20T23:06:02Z",
           "default_branch": "main",
-          "heat_score": 79600
+          "heat_score": 79599
         },
         {
           "id": 103130316,
@@ -974,7 +974,7 @@
           "pushed_at": "2026-11-17T12:20:00Z",
           "created_at": "2017-09-11T11:58:44Z",
           "default_branch": "master",
-          "heat_score": 5844
+          "heat_score": 5842
         },
         {
           "id": 194525766,
@@ -1007,7 +1007,7 @@
           "pushed_at": "2026-11-09T00:29:32Z",
           "created_at": "2019-06-30T14:32:33Z",
           "default_branch": "master",
-          "heat_score": 592
+          "heat_score": 590
         }
       ]
     },
@@ -1015,7 +1015,7 @@
       "id": "backend",
       "name": "后端 / API",
       "icon": "⚙️",
-      "generated_at": "2026-12-06T07:10:20.159529+00:00",
+      "generated_at": "2026-12-06T12:46:45.190621+00:00",
       "top": [],
       "trending": []
     },
@@ -1023,7 +1023,7 @@
       "id": "mobile",
       "name": "移动端",
       "icon": "📱",
-      "generated_at": "2026-12-06T07:10:20.159529+00:00",
+      "generated_at": "2026-12-06T12:46:45.190621+00:00",
       "top": [
         {
           "id": 1149186096,
@@ -1064,7 +1064,7 @@
           "pushed_at": "2026-12-03T17:21:37Z",
           "created_at": "2026-02-03T20:24:55Z",
           "default_branch": "master",
-          "heat_score": 311
+          "heat_score": 310
         }
       ],
       "trending": [
@@ -1107,7 +1107,7 @@
           "pushed_at": "2026-12-03T17:21:37Z",
           "created_at": "2026-02-03T20:24:55Z",
           "default_branch": "master",
-          "heat_score": 311
+          "heat_score": 310
         }
       ]
     },
@@ -1115,7 +1115,7 @@
       "id": "devops",
       "name": "DevOps / 云原生",
       "icon": "☁️",
-      "generated_at": "2026-12-06T07:10:20.159529+00:00",
+      "generated_at": "2026-12-06T12:46:45.190621+00:00",
       "top": [
         {
           "id": 120896210,
@@ -1146,13 +1146,13 @@
             "kustomize",
             "pipeline"
           ],
-          "stargazers_count": 24765,
-          "forks_count": 8172,
-          "open_issues_count": 4533,
-          "pushed_at": "2026-12-06T05:38:05Z",
+          "stargazers_count": 24764,
+          "forks_count": 8175,
+          "open_issues_count": 4535,
+          "pushed_at": "2026-12-06T08:07:46Z",
           "created_at": "2018-02-09T11:12:01Z",
           "default_branch": "master",
-          "heat_score": 41348
+          "heat_score": 41352
         },
         {
           "id": 50365232,
@@ -1182,13 +1182,13 @@
             "kubernetes",
             "werf"
           ],
-          "stargazers_count": 4737,
+          "stargazers_count": 4738,
           "forks_count": 243,
           "open_issues_count": 14,
           "pushed_at": "2026-12-04T10:45:34Z",
           "created_at": "2016-01-25T16:46:58Z",
           "default_branch": "main",
-          "heat_score": 5448
+          "heat_score": 5447
         },
         {
           "id": 553120474,
@@ -1228,7 +1228,7 @@
           "pushed_at": "2026-12-04T05:33:05Z",
           "created_at": "2022-10-17T18:45:13Z",
           "default_branch": "main",
-          "heat_score": 5050
+          "heat_score": 5049
         },
         {
           "id": 344676663,
@@ -1259,7 +1259,7 @@
           "pushed_at": "2026-12-03T02:24:07Z",
           "created_at": "2021-03-05T02:58:27Z",
           "default_branch": "master",
-          "heat_score": 3731
+          "heat_score": 3730
         },
         {
           "id": 596824136,
@@ -1300,7 +1300,7 @@
           "pushed_at": "2026-12-06T06:52:59Z",
           "created_at": "2023-02-03T02:02:21Z",
           "default_branch": "main",
-          "heat_score": 658
+          "heat_score": 656
         },
         {
           "id": 699370064,
@@ -1340,7 +1340,7 @@
           "pushed_at": "2026-11-20T14:11:57Z",
           "created_at": "2023-10-02T13:56:43Z",
           "default_branch": "main",
-          "heat_score": 431
+          "heat_score": 429
         },
         {
           "id": 777922229,
@@ -1374,7 +1374,7 @@
           "pushed_at": "2026-11-22T09:15:01Z",
           "created_at": "2024-03-26T18:51:29Z",
           "default_branch": "main",
-          "heat_score": 466
+          "heat_score": 464
         },
         {
           "id": 446937048,
@@ -1400,7 +1400,7 @@
           "pushed_at": "2026-11-16T17:06:13Z",
           "created_at": "2022-01-11T18:29:23Z",
           "default_branch": "main",
-          "heat_score": 272
+          "heat_score": 270
         },
         {
           "id": 477349576,
@@ -1433,7 +1433,7 @@
           "pushed_at": "2026-11-18T14:22:43Z",
           "created_at": "2022-04-03T13:28:09Z",
           "default_branch": "main",
-          "heat_score": 1011
+          "heat_score": 1010
         }
       ],
       "trending": [
@@ -1466,13 +1466,13 @@
             "kustomize",
             "pipeline"
           ],
-          "stargazers_count": 24765,
-          "forks_count": 8172,
-          "open_issues_count": 4533,
-          "pushed_at": "2026-12-06T05:38:05Z",
+          "stargazers_count": 24764,
+          "forks_count": 8175,
+          "open_issues_count": 4535,
+          "pushed_at": "2026-12-06T08:07:46Z",
           "created_at": "2018-02-09T11:12:01Z",
           "default_branch": "master",
-          "heat_score": 41348
+          "heat_score": 41352
         },
         {
           "id": 596824136,
@@ -1513,7 +1513,7 @@
           "pushed_at": "2026-12-06T06:52:59Z",
           "created_at": "2023-02-03T02:02:21Z",
           "default_branch": "main",
-          "heat_score": 658
+          "heat_score": 656
         },
         {
           "id": 50365232,
@@ -1543,13 +1543,13 @@
             "kubernetes",
             "werf"
           ],
-          "stargazers_count": 4737,
+          "stargazers_count": 4738,
           "forks_count": 243,
           "open_issues_count": 14,
           "pushed_at": "2026-12-04T10:45:34Z",
           "created_at": "2016-01-25T16:46:58Z",
           "default_branch": "main",
-          "heat_score": 5448
+          "heat_score": 5447
         },
         {
           "id": 553120474,
@@ -1589,7 +1589,7 @@
           "pushed_at": "2026-12-04T05:33:05Z",
           "created_at": "2022-10-17T18:45:13Z",
           "default_branch": "main",
-          "heat_score": 5050
+          "heat_score": 5049
         },
         {
           "id": 344676663,
@@ -1620,7 +1620,7 @@
           "pushed_at": "2026-12-03T02:24:07Z",
           "created_at": "2021-03-05T02:58:27Z",
           "default_branch": "master",
-          "heat_score": 3731
+          "heat_score": 3730
         },
         {
           "id": 777922229,
@@ -1654,7 +1654,7 @@
           "pushed_at": "2026-11-22T09:15:01Z",
           "created_at": "2024-03-26T18:51:29Z",
           "default_branch": "main",
-          "heat_score": 466
+          "heat_score": 464
         },
         {
           "id": 699370064,
@@ -1694,7 +1694,7 @@
           "pushed_at": "2026-11-20T14:11:57Z",
           "created_at": "2023-10-02T13:56:43Z",
           "default_branch": "main",
-          "heat_score": 431
+          "heat_score": 429
         },
         {
           "id": 477349576,
@@ -1727,7 +1727,7 @@
           "pushed_at": "2026-11-18T14:22:43Z",
           "created_at": "2022-04-03T13:28:09Z",
           "default_branch": "main",
-          "heat_score": 1011
+          "heat_score": 1010
         },
         {
           "id": 446937048,
@@ -1753,7 +1753,7 @@
           "pushed_at": "2026-11-16T17:06:13Z",
           "created_at": "2022-01-11T18:29:23Z",
           "default_branch": "main",
-          "heat_score": 272
+          "heat_score": 270
         }
       ]
     },
@@ -1761,7 +1761,7 @@
       "id": "database",
       "name": "数据库 / 存储",
       "icon": "🗄️",
-      "generated_at": "2026-12-06T07:10:20.159529+00:00",
+      "generated_at": "2026-12-06T12:46:45.190621+00:00",
       "top": [
         {
           "id": 1224172037,
@@ -1794,13 +1794,13 @@
             "tauri",
             "vue"
           ],
-          "stargazers_count": 32501,
-          "forks_count": 2979,
-          "open_issues_count": 1982,
-          "pushed_at": "2026-12-06T05:17:47Z",
+          "stargazers_count": 32511,
+          "forks_count": 2982,
+          "open_issues_count": 1933,
+          "pushed_at": "2026-12-06T12:34:50Z",
           "created_at": "2026-04-29T03:00:36Z",
           "default_branch": "main",
-          "heat_score": 38698
+          "heat_score": 38715
         },
         {
           "id": 656227652,
@@ -1841,7 +1841,7 @@
           "pushed_at": "2026-11-11T06:35:57Z",
           "created_at": "2023-06-20T14:05:26Z",
           "default_branch": "main",
-          "heat_score": 34516
+          "heat_score": 34514
         },
         {
           "id": 1117891044,
@@ -1876,7 +1876,7 @@
             "sqlite",
             "swift"
           ],
-          "stargazers_count": 6598,
+          "stargazers_count": 6600,
           "forks_count": 455,
           "open_issues_count": 53,
           "pushed_at": "2026-12-05T19:51:54Z",
@@ -1917,13 +1917,13 @@
             "sqlite",
             "windows"
           ],
-          "stargazers_count": 2294,
+          "stargazers_count": 2295,
           "forks_count": 122,
           "open_issues_count": 56,
           "pushed_at": "2026-12-05T12:48:42Z",
           "created_at": "2026-08-17T14:41:16Z",
           "default_branch": "main",
-          "heat_score": 2772
+          "heat_score": 2771
         },
         {
           "id": 1120409065,
@@ -1951,7 +1951,7 @@
           "pushed_at": "2026-12-01T21:39:25Z",
           "created_at": "2025-12-21T06:32:22Z",
           "default_branch": "main",
-          "heat_score": 723
+          "heat_score": 721
         },
         {
           "id": 1393634228,
@@ -1992,7 +1992,7 @@
           "pushed_at": "2026-11-30T00:32:50Z",
           "created_at": "2026-09-28T18:47:06Z",
           "default_branch": "main",
-          "heat_score": 699
+          "heat_score": 697
         },
         {
           "id": 756618641,
@@ -2033,7 +2033,7 @@
           "pushed_at": "2026-12-06T05:22:45Z",
           "created_at": "2024-02-13T00:45:15Z",
           "default_branch": "main",
-          "heat_score": 665
+          "heat_score": 664
         },
         {
           "id": 1460859998,
@@ -2070,11 +2070,11 @@
           ],
           "stargazers_count": 229,
           "forks_count": 7,
-          "open_issues_count": 9,
-          "pushed_at": "2026-12-06T03:25:50Z",
+          "open_issues_count": 10,
+          "pushed_at": "2026-12-06T12:28:08Z",
           "created_at": "2026-11-17T03:22:55Z",
           "default_branch": "main",
-          "heat_score": 482
+          "heat_score": 483
         },
         {
           "id": 1155466650,
@@ -2101,11 +2101,11 @@
           ],
           "stargazers_count": 143,
           "forks_count": 8,
-          "open_issues_count": 1,
-          "pushed_at": "2026-12-05T01:17:36Z",
+          "open_issues_count": 2,
+          "pushed_at": "2026-12-06T12:03:44Z",
           "created_at": "2026-02-11T14:47:32Z",
           "default_branch": "main",
-          "heat_score": 389
+          "heat_score": 399
         },
         {
           "id": 1084056414,
@@ -2136,10 +2136,10 @@
           "stargazers_count": 120,
           "forks_count": 12,
           "open_issues_count": 0,
-          "pushed_at": "2026-12-05T21:42:38Z",
+          "pushed_at": "2026-12-06T12:46:20Z",
           "created_at": "2025-10-27T06:47:10Z",
           "default_branch": "main",
-          "heat_score": 381
+          "heat_score": 384
         }
       ],
       "trending": [
@@ -2174,13 +2174,13 @@
             "tauri",
             "vue"
           ],
-          "stargazers_count": 32501,
-          "forks_count": 2979,
-          "open_issues_count": 1982,
-          "pushed_at": "2026-12-06T05:17:47Z",
+          "stargazers_count": 32511,
+          "forks_count": 2982,
+          "open_issues_count": 1933,
+          "pushed_at": "2026-12-06T12:34:50Z",
           "created_at": "2026-04-29T03:00:36Z",
           "default_branch": "main",
-          "heat_score": 38698
+          "heat_score": 38715
         },
         {
           "id": 1460859998,
@@ -2217,11 +2217,11 @@
           ],
           "stargazers_count": 229,
           "forks_count": 7,
-          "open_issues_count": 9,
-          "pushed_at": "2026-12-06T03:25:50Z",
+          "open_issues_count": 10,
+          "pushed_at": "2026-12-06T12:28:08Z",
           "created_at": "2026-11-17T03:22:55Z",
           "default_branch": "main",
-          "heat_score": 482
+          "heat_score": 483
         },
         {
           "id": 1117891044,
@@ -2256,7 +2256,7 @@
             "sqlite",
             "swift"
           ],
-          "stargazers_count": 6598,
+          "stargazers_count": 6600,
           "forks_count": 455,
           "open_issues_count": 53,
           "pushed_at": "2026-12-05T19:51:54Z",
@@ -2297,13 +2297,13 @@
             "sqlite",
             "windows"
           ],
-          "stargazers_count": 2294,
+          "stargazers_count": 2295,
           "forks_count": 122,
           "open_issues_count": 56,
           "pushed_at": "2026-12-05T12:48:42Z",
           "created_at": "2026-08-17T14:41:16Z",
           "default_branch": "main",
-          "heat_score": 2772
+          "heat_score": 2771
         },
         {
           "id": 1155466650,
@@ -2330,11 +2330,11 @@
           ],
           "stargazers_count": 143,
           "forks_count": 8,
-          "open_issues_count": 1,
-          "pushed_at": "2026-12-05T01:17:36Z",
+          "open_issues_count": 2,
+          "pushed_at": "2026-12-06T12:03:44Z",
           "created_at": "2026-02-11T14:47:32Z",
           "default_branch": "main",
-          "heat_score": 389
+          "heat_score": 399
         },
         {
           "id": 756618641,
@@ -2375,7 +2375,7 @@
           "pushed_at": "2026-12-06T05:22:45Z",
           "created_at": "2024-02-13T00:45:15Z",
           "default_branch": "main",
-          "heat_score": 665
+          "heat_score": 664
         },
         {
           "id": 1084056414,
@@ -2406,10 +2406,10 @@
           "stargazers_count": 120,
           "forks_count": 12,
           "open_issues_count": 0,
-          "pushed_at": "2026-12-05T21:42:38Z",
+          "pushed_at": "2026-12-06T12:46:20Z",
           "created_at": "2025-10-27T06:47:10Z",
           "default_branch": "main",
-          "heat_score": 381
+          "heat_score": 384
         },
         {
           "id": 1120409065,
@@ -2437,7 +2437,7 @@
           "pushed_at": "2026-12-01T21:39:25Z",
           "created_at": "2025-12-21T06:32:22Z",
           "default_branch": "main",
-          "heat_score": 723
+          "heat_score": 721
         },
         {
           "id": 1393634228,
@@ -2478,7 +2478,7 @@
           "pushed_at": "2026-11-30T00:32:50Z",
           "created_at": "2026-09-28T18:47:06Z",
           "default_branch": "main",
-          "heat_score": 699
+          "heat_score": 697
         },
         {
           "id": 656227652,
@@ -2519,7 +2519,7 @@
           "pushed_at": "2026-11-11T06:35:57Z",
           "created_at": "2023-06-20T14:05:26Z",
           "default_branch": "main",
-          "heat_score": 34516
+          "heat_score": 34514
         }
       ]
     },
@@ -2527,7 +2527,7 @@
       "id": "security",
       "name": "安全 / 渗透",
       "icon": "🛡️",
-      "generated_at": "2026-12-06T07:10:20.159529+00:00",
+      "generated_at": "2026-12-06T12:46:45.190621+00:00",
       "top": [
         {
           "id": 274089487,
@@ -2568,7 +2568,7 @@
           "pushed_at": "2026-12-05T20:40:10Z",
           "created_at": "2020-06-22T09:03:16Z",
           "default_branch": "master",
-          "heat_score": 1381
+          "heat_score": 1380
         }
       ],
       "trending": [
@@ -2611,7 +2611,7 @@
           "pushed_at": "2026-12-05T20:40:10Z",
           "created_at": "2020-06-22T09:03:16Z",
           "default_branch": "master",
-          "heat_score": 1381
+          "heat_score": 1380
         }
       ]
     },
@@ -2619,7 +2619,7 @@
       "id": "tools",
       "name": "效率工具 / CLI",
       "icon": "🧰",
-      "generated_at": "2026-12-06T07:10:20.159529+00:00",
+      "generated_at": "2026-12-06T12:46:45.190621+00:00",
       "top": [
         {
           "id": 591366844,
@@ -2652,7 +2652,7 @@
           "pushed_at": "2026-11-10T17:38:17Z",
           "created_at": "2023-01-20T15:28:32Z",
           "default_branch": "main",
-          "heat_score": 1399
+          "heat_score": 1398
         }
       ],
       "trending": [
@@ -2687,7 +2687,7 @@
           "pushed_at": "2026-11-10T17:38:17Z",
           "created_at": "2023-01-20T15:28:32Z",
           "default_branch": "main",
-          "heat_score": 1399
+          "heat_score": 1398
         }
       ]
     }

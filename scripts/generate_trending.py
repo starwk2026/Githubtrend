@@ -49,20 +49,47 @@ def load_config(path: str) -> Dict[str, Any]:
     return config
 
 
-def build_query(category: Dict[str, Any], min_stars: int, recent_date: str) -> str:
-    parts: List[str] = []
+def build_queries(
+    category: Dict[str, Any], min_stars: int, recent_date: str, max_queries: int = 3
+) -> List[str]:
+    """构建查询列表。
 
-    topics = category.get("topics") or []
-    if topics:
-        parts.append(" ".join(f"topic:{topic}" for topic in topics))
+    GitHub 搜索把空格连接的多个 topic:/language: 视为 AND，几乎搜不到结果。
+    因此这里为每个主题/语言各生成一条查询（OR 语义），生成后由调用方合并去重。
+    每个分类最多取 max_queries 条：实测单个高热度 topic 即可凑够 10 条千星项目，
+    限制数量可避免请求过多导致超时 / 限流。
+    """
+    base = f"stars:>={min_stars} pushed:>={recent_date}"
+    terms: List[str] = []
 
-    languages = category.get("languages") or []
-    if languages:
-        parts.append(" ".join(f"language:{language}" for language in languages))
+    for topic in category.get("topics") or []:
+        terms.append(f"topic:{topic}")
+    for language in category.get("languages") or []:
+        terms.append(f"language:{language}")
 
-    parts.append(f"stars:>={min_stars}")
-    parts.append(f"pushed:>={recent_date}")
-    return " ".join(parts)
+    if not terms:
+        return [base]
+
+    return [f"{term} {base}" for term in terms[:max_queries]]
+
+
+def merge_unique(groups: List[List[Dict[str, Any]]]) -> List[Dict[str, Any]]:
+    """按 full_name 去重合并多组搜索结果。"""
+    merged: Dict[str, Dict[str, Any]] = {}
+    for group in groups:
+        for item in group:
+            key = item.get("full_name")
+            if key:
+                merged[key] = item
+    return list(merged.values())
+
+
+def is_hot(ranked: List[Dict[str, Any]], per_category: int, threshold: int) -> bool:
+    """热门校验：必须凑够 per_category 条，且第 per_category 名星数 >= 门槛。"""
+    if len(ranked) < per_category:
+        return False
+    tenth_stars = ranked[per_category - 1].get("stargazers_count") or 0
+    return tenth_stars >= threshold
 
 
 def fetch_json(url: str, token: str, timeout: int) -> Dict[str, Any]:
@@ -87,6 +114,8 @@ def fetch_json(url: str, token: str, timeout: int) -> Dict[str, Any]:
         raise RuntimeError(f"HTTP {error.code}: {message}") from error
     except urllib.error.URLError as error:
         raise RuntimeError(f"网络错误：{error.reason}") from error
+    except TimeoutError as error:
+        raise RuntimeError(f"请求超时：{error}") from error
 
 
 def search_repos(query: str, per_page: int, token: str, timeout: int, sort: str) -> List[Dict[str, Any]]:
@@ -95,15 +124,15 @@ def search_repos(query: str, per_page: int, token: str, timeout: int, sort: str)
     )
 
     last_error = None
-    for attempt in range(2):
+    for attempt in range(3):
         try:
             data = fetch_json(url, token, timeout)
             return data.get("items", [])
         except RuntimeError as error:
             last_error = error
             message = str(error).lower()
-            if "403" in message or "rate limit" in message:
-                time.sleep(2)
+            if "403" in message or "rate limit" in message or "超时" in message or "网络错误" in message:
+                time.sleep(2 * (attempt + 1))
                 continue
             break
 
@@ -153,7 +182,8 @@ def map_repo(repo: Dict[str, Any], now: datetime) -> Dict[str, Any]:
 def generate(config: Dict[str, Any], token: str, timeout: int, limit: int) -> Dict[str, Any]:
     now = datetime.now(timezone.utc)
     settings = config.get("trending") or {}
-    min_stars = int(settings.get("minStars", 50))
+    min_stars = int(settings.get("minStars", 1000))
+    hot_threshold = int(settings.get("hotThreshold", min_stars))
     days = int(settings.get("recentDays", 30))
     per_category = int(settings.get("perCategory", 10))
     recent_date = (now - timedelta(days=days)).date().isoformat()
@@ -163,21 +193,69 @@ def generate(config: Dict[str, Any], token: str, timeout: int, limit: int) -> Di
         categories = categories[:limit]
 
     output_categories = []
+    excluded: List[Dict[str, Any]] = []
 
     for index, category in enumerate(categories, start=1):
         name = category.get("name") or category.get("id")
-        query = build_query(category, min_stars, recent_date)
-        print(f"[{index}/{len(categories)}] {name}")
-        print(f"  q = {query}")
+        queries = build_queries(category, min_stars, recent_date)
+        print(f"[{index}/{len(categories)}] {name}（{len(queries)} 条 OR 查询）")
 
-        top_items = search_repos(query, per_category, token, timeout, "stars")
-        trend_items = search_repos(query, per_category, token, timeout, "updated")
+        top_groups: List[List[Dict[str, Any]]] = []
+        trend_groups: List[List[Dict[str, Any]]] = []
+        succeeded = 0
+        for query in queries:
+            print(f"  q = {query}")
+            top_result = search_repos(query, per_category, token, timeout, "stars")
+            trend_result = search_repos(query, per_category, token, timeout, "updated")
+            # search_repos 返回空列表可能意味着失败，用一次轻量探测区分
+            if top_result or trend_result:
+                succeeded += 1
+            top_groups.append(top_result)
+            trend_groups.append(trend_result)
+            time.sleep(0.5)
 
-        top = [map_repo(item, now) for item in top_items]
-        trending = [map_repo(item, now) for item in trend_items]
+        # 所有查询都失败 = 接口限流/网络问题，不是"不热门"，保留分类并标记 loadFailed
+        if succeeded == 0:
+            print("  ⚠ 查询全部失败（限流/网络），保留分类并标记加载失败")
+            output_categories.append(
+                {
+                    "id": category.get("id"),
+                    "name": name,
+                    "icon": category.get("icon", ""),
+                    "generated_at": now.isoformat(),
+                    "top": [],
+                    "trending": [],
+                    "loadFailed": True,
+                }
+            )
+            continue
+
+        # 合并去重后按星数排序，取前 N
+        merged_top = sorted(
+            merge_unique(top_groups),
+            key=lambda item: item.get("stargazers_count") or 0,
+            reverse=True,
+        )[:per_category]
+        merged_trend = sorted(
+            merge_unique(trend_groups),
+            key=lambda item: item.get("pushed_at") or "",
+            reverse=True,
+        )[:per_category]
+
+        top = [map_repo(item, now) for item in merged_top]
+        trending = [map_repo(item, now) for item in merged_trend]
 
         if not trending:
             trending = sorted(top, key=lambda repo: repo.get("pushed_at") or "", reverse=True)
+
+        # 热门校验：第 10 名不足门槛的分类不算热门，直接剔除
+        if not is_hot(merged_top, per_category, hot_threshold):
+            tenth = merged_top[per_category - 1].get("stargazers_count") if len(merged_top) >= per_category else 0
+            print(f"  ⛔ 未达热门门槛（第 {per_category} 名 {tenth or 0} 星 < {hot_threshold}），剔除")
+            excluded.append(
+                {"id": category.get("id"), "name": name, "tenthStars": tenth or 0, "reason": "not-hot"}
+            )
+            continue
 
         output_categories.append(
             {
@@ -194,6 +272,8 @@ def generate(config: Dict[str, Any], token: str, timeout: int, limit: int) -> Di
         "generated_at": now.isoformat(),
         "source": "github-actions",
         "configVersion": config.get("version", 1),
+        "hotThreshold": hot_threshold,
+        "excludedCategories": excluded,
         "categories": output_categories,
     }
 
@@ -208,13 +288,14 @@ def main() -> int:
 
     if args.dry_run:
         settings = config.get("trending") or {}
-        min_stars = int(settings.get("minStars", 50))
+        min_stars = int(settings.get("minStars", 1000))
         days = int(settings.get("recentDays", 30))
         recent_date = (datetime.now(timezone.utc) - timedelta(days=days)).date().isoformat()
 
         for category in categories:
             print(f"- {category.get('name') or category.get('id')}")
-            print(f"  {build_query(category, min_stars, recent_date)}")
+            for query in build_queries(category, min_stars, recent_date):
+                print(f"  {query}")
         return 0
 
     data = generate(config, args.token, args.timeout, args.limit)

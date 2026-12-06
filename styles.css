@@ -384,3 +384,36 @@ code {
   .modal { padding: 10px; }
   .modal-card { padding: 18px; max-height: 94vh; }
 }
+
+/* Skill 涨星周榜 */
+.skill-card .card-title { padding-right: 42px; }
+.skill-card .card-desc { min-height: 66px; margin-top: 12px; }
+.skill-card .rank-number { font-size: 22px; }
+
+/* 应用商店 */
+.store-bar { padding: 16px; margin-bottom: 16px; display: flex; flex-direction: column; gap: 12px; }
+.store-bar-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.store-bar-row select, .store-bar-row input[type="search"] {
+  padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border);
+  background: var(--surface); color: var(--text); font-size: 13px;
+}
+.store-bar-row input[type="search"] { flex: 1; min-width: 180px; }
+.store-bar-row label { font-size: 13px; white-space: nowrap; }
+.store-card { cursor: pointer; position: relative; }
+.store-icon { font-size: 34px; margin-bottom: 6px; }
+.asset-recommend {
+  margin: 14px 0; padding: 14px; border-radius: 10px;
+  background: var(--surface); border: 1px solid var(--accent);
+}
+.asset-badge { font-size: 13px; font-weight: 600; color: var(--accent); margin-bottom: 8px; }
+.asset-details { margin-top: 12px; }
+.asset-details summary { cursor: pointer; font-size: 13px; color: var(--accent); }
+.asset-list { margin-top: 8px; }
+.asset-row {
+  display: flex; align-items: center; gap: 10px; padding: 8px 0;
+  border-bottom: 1px dashed var(--border); font-size: 13px;
+}
+.asset-row:last-child { border-bottom: none; }
+.asset-name { flex: 1; word-break: break-all; }
+.asset-size { color: var(--muted); white-space: nowrap; }
+#storeProbeResult { font-size: 12px; }

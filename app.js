@@ -6,8 +6,28 @@
 
 const GH_API = 'https://api.github.com';
 const TOKEN_KEY = 'gzh_token';
+const MIRROR_KEY = 'gzh_store_mirror';
+const PLATFORM_KEY = 'gzh_store_platform';
 const CACHE_PREFIX = 'gzh_translate_';
 const MAX_README_CHARS = 12000;
+
+/* 应用商店：镜像加速源（与 Komi Store BundledMirrors 同源的思路） */
+const STORE_MIRRORS = [
+  { id: 'direct', name: 'GitHub 直连', template: null },
+  { id: 'ghfast', name: 'ghfast.top', template: 'https://ghfast.top/{url}' },
+  { id: 'ghproxy', name: 'gh-proxy.com', template: 'https://gh-proxy.com/{url}' },
+  { id: 'moeyy', name: 'github.moeyy.xyz', template: 'https://github.moeyy.xyz/{url}' },
+  { id: 'ghps', name: 'ghps.cc', template: 'https://ghps.cc/{url}' }
+];
+
+/* 各平台安装包优先级（借鉴 Komi Store AssetSelector：扩展名 > 稳定性 > 架构） */
+const ASSET_RULES = {
+  windows: { label: 'Windows', exts: ['.msi', '.exe', '.zip'] },
+  macos: { label: 'macOS', exts: ['.dmg', '.pkg'] },
+  linux: { label: 'Linux', exts: ['.appimage', '.deb', '.tar.gz'] },
+  android: { label: 'Android', exts: ['.apk'] },
+  desktop: { label: '桌面端', exts: ['.msi', '.exe', '.dmg', '.appimage', '.deb'] }
+};
 
 const DEFAULT_CONFIG = {
   version: 1,
@@ -35,10 +55,31 @@ const DEFAULT_CONFIG = {
   }
 };
 
+const DEFAULT_SKILL_WEEKLY = {
+  title: 'GitHub Skill 涨星周榜 · 12.6',
+  items: [
+    { name: 'Orca', starGain: 14014, tag: '并行工作区', usage: '开两个工作区，一边改报名页，一边查空表单。需要有 Orca、Git 项目和兼容的 AI 助手。' },
+    { name: 'REA', starGain: 8803, tag: '离线版本对比', usage: '用自己的两个离线版本做同一组操作。关掉侧栏再打开，看新版是否还留在「收藏」。' },
+    { name: 'Forma', starGain: 7925, tag: '3D 建模', usage: '给出孔位尺寸，在理线支架的底板加一个固定孔，再导出 GLB 三维模型。打样前核对孔径和位置。' },
+    { name: 'Superpowers', starGain: 5821, tag: '需求澄清 / TDD', usage: '一句「加个取消报名」，先问清取消后名额怎么退。本例写成「余位从 0 回到 1」，留给后续测试。' },
+    { name: 'Matt Pocock Skills', starGain: 5470, tag: '原型设计', usage: '筛选放上面还是左边？做两个可点的原型，分别试着筛出「待处理」。' },
+    { name: 'Firecrawl', starGain: 5267, tag: '网页正文提取', usage: '给应用接上网页正文提取，把公开配送问答转成 Markdown 文本。官方托管接口需要密钥，取完回原页核对小标题和正文。' },
+    { name: 'ECC', starGain: 4889, tag: '构建 / 测试', usage: '改完预约页，跑构建、类型检查和测试。验收报告按实际结果写；构建过了、类型检查失败，先暂缓提交。' },
+    { name: 'Ponytail', starGain: 4801, tag: '最小代码 / 导航', usage: '导航只有「首页」「报名」两个固定入口时，看看能否直接写链接。改完再把两个入口各点一遍。' },
+    { name: 'Diagram Design', starGain: 4739, tag: '流程图 / 规则', usage: '把报名规则画出来：资料齐就审核，资料不齐就补完再交。看图能找到回退路线。' },
+    { name: 'AutoClip', starGain: 4420, tag: '视频剪辑 / 字幕', usage: '从授权长访谈里挑候选片段，做带字幕的竖屏稿。导出前看一遍人脸裁切、字幕和上下文。' }
+  ]
+};
+
 const state = {
   token: localStorage.getItem(TOKEN_KEY) || '',
   config: DEFAULT_CONFIG,
   trending: null,
+  skillWeekly: null,
+  storeCatalog: null,
+  storeActiveCategory: 'all',
+  storeSearch: '',
+  storeReleases: new Map(),
   activeCategory: null,
   trendMode: 'top',
   searchMode: 'repos',
@@ -78,11 +119,27 @@ async function init() {
   els.openGithubBtn = $('openGithubBtn');
   els.readmeContainer = $('readmeContainer');
   els.toastContainer = $('toastContainer');
+  els.skillWeeklyTitle = $('skillWeeklyTitle');
+  els.skillWeeklyResults = $('skillWeeklyResults');
+  els.storeMirrorSelect = $('storeMirrorSelect');
+  els.storeProbeBtn = $('storeProbeBtn');
+  els.storeProbeResult = $('storeProbeResult');
+  els.storePlatformSelect = $('storePlatformSelect');
+  els.storeSearchInput = $('storeSearchInput');
+  els.storeChips = $('storeChips');
+  els.storeResults = $('storeResults');
+  els.storeModal = $('storeModal');
+  els.storeModalTitle = $('storeModalTitle');
+  els.storeModalMeta = $('storeModalMeta');
+  els.storeReleaseBody = $('storeReleaseBody');
+  els.storeOpenRepoBtn = $('storeOpenRepoBtn');
 
   els.tokenInput.value = state.token;
 
   bindUI();
   await loadConfig();
+  await loadSkillWeekly();
+  await loadStoreCatalog();
 
   renderCategoryChips();
   await loadTrending({ force: false });
@@ -169,8 +226,33 @@ function bindUI() {
     el.addEventListener('click', closeDetail);
   });
 
+  document.querySelectorAll('[data-close-store]').forEach((el) => {
+    el.addEventListener('click', closeStoreDetail);
+  });
+
   document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && !els.detailModal.classList.contains('hidden')) closeDetail();
+    if (event.key !== 'Escape') return;
+    if (!els.detailModal.classList.contains('hidden')) closeDetail();
+    if (!els.storeModal.classList.contains('hidden')) closeStoreDetail();
+  });
+
+  els.storeMirrorSelect.addEventListener('change', () => {
+    state.storeMirror = els.storeMirrorSelect.value;
+    localStorage.setItem(MIRROR_KEY, state.storeMirror);
+    if (state.storeOpenRepo) renderStoreDetail(state.storeOpenRepo);
+  });
+
+  els.storePlatformSelect.addEventListener('change', () => {
+    state.storePlatform = els.storePlatformSelect.value;
+    localStorage.setItem(PLATFORM_KEY, state.storePlatform);
+    if (state.storeOpenRepo) renderStoreDetail(state.storeOpenRepo);
+  });
+
+  els.storeProbeBtn.addEventListener('click', probeMirrors);
+
+  els.storeSearchInput.addEventListener('input', () => {
+    state.storeSearch = els.storeSearchInput.value.trim().toLowerCase();
+    renderStore();
   });
 }
 
@@ -187,6 +269,317 @@ async function loadConfig() {
   } catch (_) {
     // 使用内置默认配置，保证 file:// 或静态部署异常时仍可用
   }
+}
+
+async function loadSkillWeekly() {
+  try {
+    const response = await fetch('data/skill-weekly.json', { cache: 'no-store' });
+    if (!response.ok) throw new Error('skill-weekly.json 不可用');
+    const data = await response.json();
+    if (data && Array.isArray(data.items) && data.items.length) {
+      state.skillWeekly = data;
+    }
+  } catch (_) {
+    state.skillWeekly = DEFAULT_SKILL_WEEKLY;
+  }
+  renderSkillWeekly();
+}
+
+function renderSkillWeekly() {
+  const data = state.skillWeekly || DEFAULT_SKILL_WEEKLY;
+  els.skillWeeklyTitle.textContent = data.title || 'GitHub Skill 涨星周榜';
+  els.skillWeeklyResults.innerHTML = data.items.map((item, index) => skillWeeklyCardHtml(item, index)).join('');
+}
+
+function skillWeeklyCardHtml(item, index) {
+  const searchUrl = 'https://github.com/search?q=' + encodeURIComponent(item.name) + '&type=repositories';
+  return '<article class="repo-card skill-card">' +
+    '<div class="rank-number">#' + (index + 1) + '</div>' +
+    '<h3 class="card-title">' + esc(item.name) + '</h3>' +
+    '<div class="badges">' +
+      '<span class="badge stars">↑ ' + formatNumber(item.starGain) + ' 星</span>' +
+      (item.tag ? '<span class="badge lang">' + esc(item.tag) + '</span>' : '') +
+    '</div>' +
+    '<p class="card-desc">' + esc(item.usage) + '</p>' +
+    '<div class="card-footer">' +
+      '<span>本周新增 Star</span>' +
+      '<a class="link-btn" href="' + esc(searchUrl) + '" target="_blank" rel="noopener">在 GitHub 搜索 ↗</a>' +
+    '</div>' +
+  '</article>';
+}
+
+/* ---------------- 应用商店 ---------------- */
+
+const STORE_CATEGORIES_FALLBACK = [
+  { id: 'all', name: '全部', icon: '🏬' },
+  { id: 'featured', name: '精选推荐', icon: '⭐' },
+  { id: 'desktop', name: '桌面工具', icon: '🖥️' },
+  { id: 'media', name: '媒体影音', icon: '🎬' },
+  { id: 'dev', name: '开发运维', icon: '🧑‍💻' },
+  { id: 'mobile', name: '移动端', icon: '📱' }
+];
+
+const STORE_APPS_FALLBACK = [
+  { repo: 'komi-store/komi-store', name: 'Komi Store', icon: '🛍️', category: 'featured', desc: 'GitHub 开源应用商店本体，聚合 GitHub / Codeberg / Forgejo 的 Releases，一键安装，多镜像竞速下载。', platforms: ['windows', 'macos', 'linux', 'android'] },
+  { repo: 'localsend/localsend', name: 'LocalSend', icon: '📤', category: 'featured', desc: '跨设备局域网传文件，无需网络和账号，AirDrop 的开源平替。', platforms: ['windows', 'macos', 'linux', 'android'] },
+  { repo: 'agalwood/Motrix', name: 'Motrix', icon: '⬇️', category: 'desktop', desc: '全能下载器，支持 HTTP、BT、磁力链，多线程加速。', platforms: ['windows', 'macos', 'linux'] },
+  { repo: 'obsproject/obs-studio', name: 'OBS Studio', icon: '🎥', category: 'media', desc: '直播与录屏行业标准，开源免费。', platforms: ['windows', 'macos', 'linux'] },
+  { repo: 'jellyfin/jellyfin', name: 'Jellyfin', icon: '🍿', category: 'media', desc: '免费开源的家庭影音服务器，电影剧集音乐统一管理。', platforms: ['windows', 'macos', 'linux', 'android'] },
+  { repo: 'laurent22/joplin', name: 'Joplin', icon: '🗒️', category: 'desktop', desc: '开源笔记应用，Markdown 编辑、端到端加密同步。', platforms: ['windows', 'macos', 'linux', 'android'] },
+  { repo: 'derailed/k9s', name: 'K9s', icon: '☸️', category: 'dev', desc: 'Kubernetes 终端管理面板，键指如飞地管理集群资源。', platforms: ['windows', 'macos', 'linux'] },
+  { repo: 'ente-io/ente', name: 'Ente Photos', icon: '🖼️', category: 'mobile', desc: '端到端加密相册，开源的 Google Photos 替代。', platforms: ['android', 'desktop'] }
+];
+
+async function loadStoreCatalog() {
+  try {
+    const response = await fetch('data/store-apps.json', { cache: 'no-store' });
+    if (!response.ok) throw new Error('store-apps.json 不可用');
+    const data = await response.json();
+    if (!data || !Array.isArray(data.apps) || !data.apps.length) throw new Error('数据为空');
+    state.storeCatalog = {
+      categories: Array.isArray(data.categories) && data.categories.length ? data.categories : STORE_CATEGORIES_FALLBACK,
+      apps: data.apps
+    };
+  } catch (_) {
+    state.storeCatalog = { categories: STORE_CATEGORIES_FALLBACK, apps: STORE_APPS_FALLBACK };
+  }
+  initStoreControls();
+  renderStore();
+}
+
+function initStoreControls() {
+  state.storeMirror = localStorage.getItem(MIRROR_KEY) || 'direct';
+  state.storePlatform = localStorage.getItem(PLATFORM_KEY) || 'auto';
+
+  els.storeMirrorSelect.innerHTML = STORE_MIRRORS.map((mirror) =>
+    '<option value="' + esc(mirror.id) + '">' + esc(mirror.name) + '</option>'
+  ).join('');
+  els.storeMirrorSelect.value = state.storeMirror;
+
+  const detected = detectPlatform();
+  els.storePlatformSelect.innerHTML =
+    '<option value="auto">自动（' + esc(detected.label) + '）</option>' +
+    Object.keys(ASSET_RULES).map((os) =>
+      '<option value="' + esc(os) + '">' + esc(ASSET_RULES[os].label) + '</option>'
+    ).join('');
+  els.storePlatformSelect.value = state.storePlatform;
+
+  const categories = state.storeCatalog.categories;
+  els.storeChips.innerHTML = categories.map((category) =>
+    '<button class="chip' + (category.id === state.storeActiveCategory ? ' active' : '') +
+    '" data-store-category="' + esc(category.id) + '" type="button">' +
+    esc((category.icon || '') + ' ' + category.name) + '</button>'
+  ).join('');
+
+  els.storeChips.querySelectorAll('[data-store-category]').forEach((chip) => {
+    chip.addEventListener('click', () => {
+      state.storeActiveCategory = chip.dataset.storeCategory;
+      els.storeChips.querySelectorAll('.chip').forEach((c) => c.classList.toggle('active', c === chip));
+      renderStore();
+    });
+  });
+}
+
+function detectPlatform() {
+  const ua = navigator.userAgent;
+  if (/Android/i.test(ua)) return { os: 'android', arch: 'arm64', label: 'Android' };
+  if (/Windows/i.test(ua)) return { os: 'windows', arch: /arm/i.test(ua) ? 'arm64' : 'x64', label: 'Windows' };
+  if (/Mac OS X|Macintosh/i.test(ua)) return { os: 'macos', arch: 'x64', label: 'macOS' };
+  if (/Linux/i.test(ua)) return { os: 'linux', arch: 'x64', label: 'Linux' };
+  return { os: 'windows', arch: 'x64', label: 'Windows' };
+}
+
+function effectivePlatform() {
+  if (state.storePlatform && state.storePlatform !== 'auto') return state.storePlatform;
+  return detectPlatform().os;
+}
+
+function renderStore() {
+  const apps = state.storeCatalog.apps;
+  const keyword = state.storeSearch;
+  const filtered = apps.filter((app) => {
+    const categoryOk = state.storeActiveCategory === 'all' || app.category === state.storeActiveCategory;
+    if (!categoryOk) return false;
+    if (!keyword) return true;
+    return (app.name + ' ' + app.repo + ' ' + app.desc).toLowerCase().includes(keyword);
+  });
+
+  if (!filtered.length) {
+    els.storeResults.innerHTML = '<div class="empty-state">没有匹配的应用，换个关键词试试。</div>';
+    return;
+  }
+
+  els.storeResults.innerHTML = filtered.map((app) => storeCardHtml(app)).join('');
+  els.storeResults.querySelectorAll('[data-store-repo]').forEach((card) => {
+    card.addEventListener('click', () => {
+      const app = filtered.find((a) => a.repo === card.dataset.storeRepo);
+      if (app) openStoreDetail(app);
+    });
+  });
+}
+
+function storeCardHtml(app) {
+  return '<article class="repo-card store-card" data-store-repo="' + esc(app.repo) + '">' +
+    '<div class="store-icon">' + esc(app.icon || '📦') + '</div>' +
+    '<h3 class="card-title">' + esc(app.name) + '</h3>' +
+    '<div class="badges">' +
+      (app.platforms || []).map((p) => '<span class="badge lang">' + esc(ASSET_RULES[p] ? ASSET_RULES[p].label : p) + '</span>').join('') +
+    '</div>' +
+    '<p class="card-desc">' + esc(app.desc) + '</p>' +
+    '<div class="card-footer">' +
+      '<span>' + esc(app.repo) + '</span>' +
+      '<span class="link-btn">查看最新版本 →</span>' +
+    '</div>' +
+  '</article>';
+}
+
+function closeStoreDetail() {
+  els.storeModal.classList.add('hidden');
+  state.storeOpenRepo = null;
+}
+
+function applyMirror(url) {
+  const mirror = STORE_MIRRORS.find((m) => m.id === state.storeMirror) || STORE_MIRRORS[0];
+  if (!mirror.template) return url;
+  return mirror.template.replace('{url}', url);
+}
+
+async function openStoreDetail(app) {
+  els.storeModal.classList.remove('hidden');
+  els.storeModalTitle.textContent = app.icon + ' ' + app.name;
+  els.storeModalMeta.textContent = app.repo + ' · ' + app.desc;
+  els.storeOpenRepoBtn.href = 'https://github.com/' + app.repo;
+  els.storeReleaseBody.innerHTML = '<div class="empty-state">正在获取最新版本…</div>';
+  state.storeOpenRepo = app.repo;
+
+  const cached = state.storeReleases.get(app.repo);
+  const now = Date.now();
+  if (cached && now - cached.fetchedAt < 10 * 60 * 1000) {
+    renderStoreDetail(app.repo);
+    return;
+  }
+  try {
+    const release = await apiFetch('/repos/' + app.repo + '/releases/latest');
+    state.storeReleases.set(app.repo, { fetchedAt: now, release });
+    if (state.storeOpenRepo === app.repo) renderStoreDetail(app.repo);
+  } catch (error) {
+    if (state.storeOpenRepo === app.repo) {
+      els.storeReleaseBody.innerHTML =
+        '<div class="empty-state">获取失败：' + esc(error.message || '接口限流') +
+        '<br/>可稍后重试，或到 GitHub Releases 页面直接下载。</div>' +
+        '<p style="text-align:center"><a class="link-btn" target="_blank" rel="noopener" href="https://github.com/' +
+        esc(app.repo) + '/releases">打开 Releases 页面 ↗</a></p>';
+    }
+  }
+}
+
+function renderStoreDetail(repo) {
+  const entry = state.storeReleases.get(repo);
+  if (!entry || !entry.release) return;
+  const release = entry.release;
+  const assets = Array.isArray(release.assets) ? release.assets : [];
+  const os = effectivePlatform();
+
+  if (!assets.length) {
+    els.storeReleaseBody.innerHTML =
+      '<p class="muted">最新版本 ' + esc(release.tag_name || '') + ' 没有附带安装包。</p>' +
+      '<p><a class="link-btn" target="_blank" rel="noopener" href="https://github.com/' + esc(repo) + '/releases">查看历史版本 ↗</a></p>';
+    return;
+  }
+
+  const recommended = pickAsset(assets, os);
+  const recommendedName = recommended ? recommended.name : '';
+  const others = assets.filter((a) => a.name !== recommendedName);
+
+  const metaHtml =
+    '<p class="muted">最新版本：' + esc(release.tag_name || '') +
+    ' · 发布于 ' + esc(formatTimestamp(release.published_at)) +
+    ' · 当前镜像：' + esc((STORE_MIRRORS.find((m) => m.id === state.storeMirror) || STORE_MIRRORS[0]).name) +
+    ' · 目标平台：' + esc(ASSET_RULES[os] ? ASSET_RULES[os].label : os) + '</p>';
+
+  let html = metaHtml;
+
+  if (recommended) {
+    html += '<div class="asset-recommend">' +
+      '<div class="asset-badge">⭐ 推荐下载</div>' +
+      '<a class="btn" href="' + esc(applyMirror(recommended.browser_download_url)) +
+      '" target="_blank" rel="noopener" download>' + esc(recommended.name) +
+      '（' + formatBytes(recommended.size) + '）</a>' +
+      '<p class="muted" style="font-size:12px;margin-top:6px">已按你的平台与镜像加速生成链接；下载次数 ' + formatNumber(recommended.download_count) + '</p>' +
+    '</div>';
+  }
+
+  if (others.length) {
+    html += '<details class="asset-details"><summary>全部文件（' + others.length + '）</summary><div class="asset-list">' +
+      others.map((asset) =>
+        '<div class="asset-row">' +
+          '<span class="asset-name">' + esc(asset.name) + '</span>' +
+          '<span class="asset-size">' + formatBytes(asset.size) + '</span>' +
+          '<a class="link-btn" href="' + esc(applyMirror(asset.browser_download_url)) +
+          '" target="_blank" rel="noopener" download>下载 ↗</a>' +
+        '</div>'
+      ).join('') +
+    '</div></details>';
+  }
+
+  html += '<p class="muted" style="font-size:12px;margin-top:12px">镜像加速由社区公共服务提供，链接会拼接在原始下载地址前；若某个镜像失效，换一个即可。文件安全性由上游开发者负责，安装前请自行核对。</p>';
+
+  els.storeReleaseBody.innerHTML = html;
+}
+
+/* 借鉴 Komi Store AssetSelector：扩展名 > 稳定版 > 架构匹配 > 体积 */
+function pickAsset(assets, os) {
+  const rule = ASSET_RULES[os];
+  if (!rule) return null;
+
+  const arch = detectPlatform().arch;
+  const unstablePattern = /debug|nightly|canary|snapshot|alpha|beta|rc\b|preview/i;
+
+  const scored = assets.map((asset) => {
+    const name = asset.name.toLowerCase();
+    const extRank = rule.exts.findIndex((ext) => name.endsWith(ext) || name.includes(ext + '.'));
+    if (extRank === -1) return null;
+    const unstable = unstablePattern.test(name) ? 0 : 1;
+    const archRank = arch === 'arm64'
+      ? (/aarch64|arm64|arm/.test(name) ? 2 : (/universal|all|x86_64|amd64|x64|noarch/.test(name) ? 1 : 0))
+      : (/x86_64|amd64|x64/.test(name) ? 2 : (/universal|all|noarch/.test(name) ? 1 : (/aarch64|arm/.test(name) ? 0 : 1)));
+    return { asset, score: extRank * -100 + unstable * 50 + archRank * 10 + Math.min(asset.size || 0, 100 * 1024 * 1024) / 1048576 };
+  }).filter(Boolean);
+
+  if (!scored.length) return null;
+  scored.sort((a, b) => b.score - a.score);
+  return scored[0].asset;
+}
+
+async function probeMirrors() {
+  els.storeProbeBtn.disabled = true;
+  els.storeProbeResult.textContent = '测速中…';
+  const probeUrl = 'https://raw.githubusercontent.com/octocat/Hello-World/master/README';
+  const lines = [];
+
+  for (const mirror of STORE_MIRRORS) {
+    const url = mirror.template ? mirror.template.replace('{url}', probeUrl) : probeUrl;
+    const start = performance.now();
+    let ok = true;
+    try {
+      await fetch(url, { mode: 'no-cors', cache: 'no-store' });
+    } catch (_) {
+      ok = false;
+    }
+    const ms = Math.round(performance.now() - start);
+    lines.push(mirror.name + ' ' + (ok ? ms + 'ms' : '不可达'));
+  }
+
+  els.storeProbeBtn.disabled = false;
+  els.storeProbeResult.textContent = lines.join(' · ');
+}
+
+function formatBytes(bytes) {
+  if (!bytes && bytes !== 0) return '';
+  if (bytes < 1024) return bytes + ' B';
+  if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+  if (bytes < 1024 * 1024 * 1024) return (bytes / 1024 / 1024).toFixed(1) + ' MB';
+  return (bytes / 1024 / 1024 / 1024).toFixed(2) + ' GB';
 }
 
 async function apiFetch(path, options = {}) {
@@ -320,50 +713,78 @@ async function loadTrending(options = {}) {
   renderTrending();
 
   const minutes = Math.max(1, Number(state.config.refreshMinutes) || 10);
+  const excluded = (data.excludedCategories || []).filter((item) => !item.reason || item.reason === 'not-hot').length;
+  const failed = (data.categories || []).filter((item) => item.loadFailed).length;
   els.trendingStatus.textContent =
-    '更新于 ' + formatTimestamp(data.generated_at) + ' · 每 ' + minutes + ' 分钟自动检查';
+    '更新于 ' + formatTimestamp(data.generated_at) + ' · 每 ' + minutes + ' 分钟自动检查' +
+    (excluded ? ' · 已剔除 ' + excluded + ' 个未达千星门槛的分类' : '') +
+    (failed ? ' · ' + failed + ' 个分类加载失败（限流）' : '');
 }
 
 async function fetchTrendingFromApi() {
   const now = new Date();
   const settings = state.config.trending || {};
   const days = Number(settings.recentDays) || 30;
-  const minStars = Number(settings.minStars) || 50;
+  const minStars = Number(settings.minStars) || 1000;
+  const hotThreshold = Number(settings.hotThreshold) || minStars;
   const perCategory = Number(settings.perCategory) || 10;
   const recentDate = new Date(now.getTime() - days * 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
 
   const categories = [];
+  const excluded = [];
 
   for (const category of state.config.categories) {
-    const parts = [];
-    if (category.topics && category.topics.length) {
-      parts.push(category.topics.map((topic) => 'topic:' + topic).join(' '));
-    }
-    if (category.languages && category.languages.length) {
-      parts.push(category.languages.map((language) => 'language:' + language).join(' '));
-    }
-    parts.push('stars:>=' + minStars);
-    parts.push('pushed:>=' + recentDate);
+    // 多个 topic/language 必须分别查询再合并（GitHub 空格连接 = AND，会搜不到）
+    const terms = [
+      ...(category.topics || []).map((topic) => 'topic:' + topic),
+      ...(category.languages || []).map((language) => 'language:' + language)
+    ];
+    // 单个高热度 topic 通常即可凑够 10 条千星项目，限制 3 条避免请求过多超时
+    const queries = (terms.length ? terms.slice(0, 3) : ['']).map((term) =>
+      (term ? term + ' ' : '') + 'stars:>=' + minStars + ' pushed:>=' + recentDate
+    );
 
-    const query = parts.join(' ');
-    const path = '/search/repositories?q=' + encodeURIComponent(query) +
-      '&sort=stars&order=desc&per_page=' + perCategory;
-
-    let items = [];
-    try {
-      const response = await apiFetch(path);
-      items = response.items || [];
-    } catch (error) {
-      console.warn('分类抓取失败：' + category.id, error);
+    const merged = new Map();
+    let succeeded = 0;
+    for (const query of queries) {
+      const path = '/search/repositories?q=' + encodeURIComponent(query) +
+        '&sort=stars&order=desc&per_page=' + perCategory;
+      try {
+        const response = await apiFetch(path);
+        succeeded++;
+        for (const repo of (response.items || [])) {
+          if (repo.full_name) merged.set(repo.full_name, repo);
+        }
+      } catch (error) {
+        console.warn('分类抓取失败：' + category.id, query, error);
+      }
     }
 
-    const repos = items.map((repo) => mapRepo(repo, now));
+    // 所有查询都失败 = 接口限流/网络问题，不是"不热门"，保留分类并显示"加载失败"而非静默剔除
+    if (succeeded === 0) {
+      categories.push({
+        id: category.id, name: category.name, icon: category.icon || '',
+        generated_at: now.toISOString(), top: [], trending: [], loadFailed: true
+      });
+      continue;
+    }
+
+    const ranked = [...merged.values()].sort((a, b) => b.stargazers_count - a.stargazers_count);
+    const tenthStars = ranked.length >= perCategory ? ranked[perCategory - 1].stargazers_count : 0;
+
+    // 热门校验：确实拿到数据、但第 10 名不足门槛才算"不热门"，剔除
+    if (ranked.length < perCategory || tenthStars < hotThreshold) {
+      excluded.push({ id: category.id, name: category.name, tenthStars, reason: 'not-hot' });
+      continue;
+    }
+
+    const repos = ranked.slice(0, perCategory).map((repo) => mapRepo(repo, now));
     categories.push({
       id: category.id,
       name: category.name,
       icon: category.icon || '',
       generated_at: now.toISOString(),
-      top: repos.slice(0, perCategory),
+      top: repos,
       trending: [...repos].sort((a, b) => compareTime(b.pushed_at, a.pushed_at)).slice(0, perCategory)
     });
   }
@@ -372,6 +793,8 @@ async function fetchTrendingFromApi() {
     generated_at: now.toISOString(),
     source: 'client-api',
     configVersion: state.config.version,
+    hotThreshold,
+    excludedCategories: excluded,
     categories
   };
 }
@@ -439,6 +862,12 @@ function renderTrending() {
 
   if (!category) {
     els.trendingResults.innerHTML = '<div class="empty-state">暂无榜单数据，点击「立即刷新」重试。</div>';
+    return;
+  }
+
+  if (category.loadFailed) {
+    els.trendingResults.innerHTML =
+      '<div class="empty-state">该分类暂时加载失败（GitHub 接口限流或网络波动），不是没有热门项目。<br/>请点击「立即刷新」重试，或在右上角填入 GitHub Token 提高限额。</div>';
     return;
   }
 

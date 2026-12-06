@@ -1,0 +1,205 @@
+{
+  "version": 1,
+  "categories": [
+    { "id": "all", "name": "全部", "icon": "🏬" },
+    { "id": "featured", "name": "精选推荐", "icon": "⭐" },
+    { "id": "desktop", "name": "桌面工具", "icon": "🖥️" },
+    { "id": "media", "name": "媒体影音", "icon": "🎬" },
+    { "id": "dev", "name": "开发运维", "icon": "🧑‍💻" },
+    { "id": "mobile", "name": "移动端", "icon": "📱" }
+  ],
+  "apps": [
+    {
+      "repo": "komi-store/komi-store",
+      "name": "Komi Store",
+      "icon": "🛍️",
+      "category": "featured",
+      "desc": "GitHub 开源应用商店本体，聚合 GitHub / Codeberg / Forgejo 的 Releases，一键发现并安装开源软件，支持多镜像竞速下载。",
+      "platforms": ["windows", "macos", "linux", "android"]
+    },
+    {
+      "repo": "localsend/localsend",
+      "name": "LocalSend",
+      "icon": "📤",
+      "category": "featured",
+      "desc": "跨设备局域网传文件，无需网络和账号，AirDrop 的开源平替，手机电脑互传飞快。",
+      "platforms": ["windows", "macos", "linux", "android"]
+    },
+    {
+      "repo": "immich-app/immich",
+      "name": "Immich",
+      "icon": "📸",
+      "category": "featured",
+      "desc": "自托管照片视频备份方案，Google Photos 的开源替代，手机端 App 自动备份。",
+      "platforms": ["android", "desktop"]
+    },
+    {
+      "repo": "agalwood/Motrix",
+      "name": "Motrix",
+      "icon": "⬇️",
+      "category": "desktop",
+      "desc": "全能下载器，支持 HTTP、BT、磁力链，界面清爽，多线程加速。",
+      "platforms": ["windows", "macos", "linux"]
+    },
+    {
+      "repo": "yt-dlp/yt-dlp",
+      "name": "yt-dlp",
+      "icon": "🎞️",
+      "category": "media",
+      "desc": "最强视频下载命令行工具，支持数千个网站，配合图形界面更顺手。",
+      "platforms": ["windows", "macos", "linux"]
+    },
+    {
+      "repo": "obsproject/obs-studio",
+      "name": "OBS Studio",
+      "icon": "🎥",
+      "category": "media",
+      "desc": "直播与录屏行业标准，开源免费，场景切换、虚拟摄像头一应俱全。",
+      "platforms": ["windows", "macos", "linux"]
+    },
+    {
+      "repo": "HandBrake/HandBrake",
+      "name": "HandBrake",
+      "icon": "📽️",
+      "category": "media",
+      "desc": "开源视频转码器，压缩视频体积、转换格式的老牌利器。",
+      "platforms": ["windows", "macos", "linux"]
+    },
+    {
+      "repo": "jellyfin/jellyfin",
+      "name": "Jellyfin",
+      "icon": "🍿",
+      "category": "media",
+      "desc": "免费开源的家庭影音服务器，电影剧集音乐统一管理，多端播放。",
+      "platforms": ["windows", "macos", "linux", "android"]
+    },
+    {
+      "repo": "koodo-reader/koodo-reader",
+      "name": "Koodo Reader",
+      "icon": "📚",
+      "category": "desktop",
+      "desc": "现代电子书阅读器，支持 EPUB、PDF、MOBI 等格式，同步阅读进度。",
+      "platforms": ["windows", "macos", "linux"]
+    },
+    {
+      "repo": "AppFlowy-IO/AppFlowy",
+      "name": "AppFlowy",
+      "icon": "📝",
+      "category": "desktop",
+      "desc": "Notion 的开源替代，文档、看板、数据库一体化，数据完全自持。",
+      "platforms": ["windows", "macos", "linux", "android"]
+    },
+    {
+      "repo": "laurent22/joplin",
+      "name": "Joplin",
+      "icon": "🗒️",
+      "category": "desktop",
+      "desc": "开源笔记应用，Markdown 编辑、端到端加密同步，Evernote 的替代品。",
+      "platforms": ["windows", "macos", "linux", "android"]
+    },
+    {
+      "repo": "qbittorrent/qBittorrent",
+      "name": "qBittorrent",
+      "icon": "🧲",
+      "category": "desktop",
+      "desc": "轻量级 BT 客户端，无广告，功能对标 uTorrent。",
+      "platforms": ["windows", "macos", "linux"]
+    },
+    {
+      "repo": "syncthing/syncthing",
+      "name": "Syncthing",
+      "icon": "🔄",
+      "category": "desktop",
+      "desc": "设备间文件持续同步，P2P 加密传输，不经任何云端。",
+      "platforms": ["windows", "macos", "linux", "android"]
+    },
+    {
+      "repo": "ente-io/ente",
+      "name": "Ente Photos",
+      "icon": "🖼️",
+      "category": "mobile",
+      "desc": "端到端加密相册，开源的 Google Photos 替代，支持自托管。",
+      "platforms": ["android", "desktop"]
+    },
+    {
+      "repo": "FreeTubeApp/FreeTube",
+      "name": "FreeTube",
+      "icon": "📺",
+      "category": "media",
+      "desc": "注重隐私的 YouTube 桌面客户端，不跟踪、无广告。",
+      "platforms": ["windows", "macos", "linux"]
+    },
+    {
+      "repo": "jgraph/drawio",
+      "name": "draw.io Desktop",
+      "icon": "📐",
+      "category": "dev",
+      "desc": "开源流程图与架构图工具的桌面版，离线可用。",
+      "platforms": ["windows", "macos", "linux"]
+    },
+    {
+      "repo": "derailed/k9s",
+      "name": "K9s",
+      "icon": "☸️",
+      "category": "dev",
+      "desc": "Kubernetes 终端管理面板，键指如飞地管理集群资源。",
+      "platforms": ["windows", "macos", "linux"]
+    },
+    {
+      "repo": "jesseduffield/lazydocker",
+      "name": "Lazydocker",
+      "icon": "🐳",
+      "category": "dev",
+      "desc": "终端里的 Docker 管理面板，容器、镜像、卷一目了然。",
+      "platforms": ["windows", "macos", "linux"]
+    },
+    {
+      "repo": "BurntSushi/ripgrep",
+      "name": "ripgrep",
+      "icon": "🔎",
+      "category": "dev",
+      "desc": "极限速度的代码搜索工具，grep 的现代替代。",
+      "platforms": ["windows", "macos", "linux"]
+    },
+    {
+      "repo": "sharkdp/bat",
+      "name": "bat",
+      "icon": "🦇",
+      "category": "dev",
+      "desc": "带语法高亮和分页的 cat 克隆，命令行看代码更舒服。",
+      "platforms": ["windows", "macos", "linux"]
+    },
+    {
+      "repo": "sharkdp/fd",
+      "name": "fd",
+      "icon": "📂",
+      "category": "dev",
+      "desc": "简单快速的 find 替代，文件搜索体验大幅提升。",
+      "platforms": ["windows", "macos", "linux"]
+    },
+    {
+      "repo": "dail8859/NotepadNext",
+      "name": "Notepad Next",
+      "icon": "✏️",
+      "category": "desktop",
+      "desc": "跨平台记事本 / 代码编辑器，Notepad++ 的现代开源重制。",
+      "platforms": ["windows", "macos", "linux"]
+    },
+    {
+      "repo": "audacity/audacity",
+      "name": "Audacity",
+      "icon": "🎚️",
+      "category": "media",
+      "desc": "经典开源音频编辑器，录音、剪辑、降噪全流程覆盖。",
+      "platforms": ["windows", "macos", "linux"]
+    },
+    {
+      "repo": "appwrite/appwrite",
+      "name": "Appwrite",
+      "icon": "🧰",
+      "category": "dev",
+      "desc": "自托管后端即服务，认证、数据库、存储、函数一套搞定。",
+      "platforms": ["desktop"]
+    }
+  ]
+}

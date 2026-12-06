@@ -4,7 +4,8 @@
   "trending": {
     "perCategory": 10,
     "recentDays": 30,
-    "minStars": 50
+    "minStars": 1000,
+    "hotThreshold": 1000
   },
   "categories": [
     {
